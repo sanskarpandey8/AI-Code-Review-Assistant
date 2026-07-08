@@ -1,5 +1,4 @@
 from pydantic import BaseModel
-from app.schemas.analysis import AnalysisResponse
 
 class UploadResponse(BaseModel):
 
@@ -14,5 +13,3 @@ class UploadResponse(BaseModel):
     line_count: int
 
     character_count: int
-
-    analysis: AnalysisResponse
