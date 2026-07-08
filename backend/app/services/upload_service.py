@@ -32,5 +32,6 @@ def save_uploaded_file(file):
         "language": EXTENSIONS[extension],
         "status": "Uploaded Successfully",
         "line_count": file_info["line_count"],
-        "character_count": file_info["character_count"]
+        "character_count": file_info["character_count"],
+        "content": file_info["content"]
     }

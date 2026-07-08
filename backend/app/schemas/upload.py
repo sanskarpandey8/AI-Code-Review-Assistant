@@ -13,3 +13,5 @@ class UploadResponse(BaseModel):
     line_count: int
 
     character_count: int
+    
+    content: str
