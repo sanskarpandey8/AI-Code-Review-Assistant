@@ -26,6 +26,8 @@ The JSON must exactly follow this structure:
     "space_complexity": "",
 
     "documentation": ""
+    
+    "refactored_code":""
 }
 
 Rules:
@@ -56,4 +58,18 @@ Do not include markdown.
 Do not include explanations.
 
 Do not wrap JSON inside ```json.
+
+Generate an improved version of the code.
+
+The improved code should:
+
+- keep the same functionality
+- improve readability
+- use better variable names
+- follow language best practices
+- add comments only when useful
+- include type hints when applicable
+
+Return the full improved source code inside
+"refactored_code".
 """

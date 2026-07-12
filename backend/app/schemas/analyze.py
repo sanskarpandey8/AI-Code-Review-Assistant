@@ -8,4 +8,5 @@ class AnalyzeRequest(BaseModel):
 
 class AnalyzeResponse(BaseModel):
     filename: str
+    language: str
     analysis: AnalysisResponse

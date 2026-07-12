@@ -5,6 +5,13 @@ from app.services.llm_service import review_code
 
 UPLOAD_DIR = Path("uploads")
 
+EXTENSIONS = {
+    ".py": "Python",
+    ".cpp": "C++",
+    ".java": "Java",
+    ".js": "JavaScript"
+}
+
 
 def analyze_file(filename: str):
     filepath = UPLOAD_DIR / filename
@@ -18,5 +25,6 @@ def analyze_file(filename: str):
 
     return {
         "filename": filename,
+        "language": EXTENSIONS.get(filepath.suffix.lower(), "text"),
         "analysis": analysis
     }

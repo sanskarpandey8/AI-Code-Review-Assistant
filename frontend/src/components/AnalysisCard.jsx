@@ -1,153 +1,118 @@
-import ScoreCard from "./ScoreCard";
-
 import {
   Sparkles,
   CircleAlert,
   Lightbulb,
- Clock3,
-  HardDrive
+  Clock3,
+  HardDrive,
+  FileText,
 } from "lucide-react";
 
+import ScoreCard from "./analysis/ScoreCard";
+import ReviewSection from "./analysis/ReviewSection";
+import ComplexityCard from "./analysis/ComplexityCard";
+import RefactoredCode from "./analysis/RefactoredCode";
 
+import DownloadReport from "./DownloadReport";
+import CodeComparison from "./CodeComparison";
 
-
-function Section({ icon, title, children }) {
-  return (
-    <div className="border border-slate-200 rounded-xl p-5 bg-white">
-      <div className="flex items-center gap-2 mb-3">
-
-        {icon}
-
-        <h3 className="font-semibold text-lg text-slate-800">
-          {title}
-        </h3>
-
-      </div>
-
-      {children}
-    </div>
-  );
-}
-
-function AnalysisCard({ analysis }) {
+function AnalysisCard({ analysis, language , fileInfo}) {
 
   if (!analysis) return null;
 
   return (
+    <div className="mt-12">
 
-    <div className="mt-10">
+      <ScoreCard analysis={analysis} />
 
-        <ScoreCard analysis={analysis} />
+      <div className="flex justify-end mt-6 mb-8">
+    <DownloadReport
+        analysis={analysis}
+        fileInfo={fileInfo}
+    />
+</div>
 
-      <h2 className="text-3xl font-bold text-slate-900 mb-6">
+      <h2 className="text-4xl font-bold text-slate-900 mt-12 mb-8">
         AI Review Results
       </h2>
 
-      <div className="space-y-5">
+      <div className="space-y-6">
 
-        <Section
+        <ReviewSection
           title="Summary"
           icon={<Sparkles className="text-blue-600 w-5 h-5" />}
         >
-          <p className="text-slate-700 leading-7">
+          <p className="text-slate-700 leading-8">
             {analysis.summary}
           </p>
-        </Section>
+        </ReviewSection>
 
-        <Section
+        <ReviewSection
           title="Issues"
           icon={<CircleAlert className="text-red-500 w-5 h-5" />}
         >
+          {analysis.issues.length === 0 ? (
+            <p className="text-green-600 font-medium">
+              ✅ No issues found.
+            </p>
+          ) : (
+            <ul className="list-disc ml-5 space-y-2">
+              {analysis.issues.map((issue, index) => (
+                <li key={index}>{issue}</li>
+              ))}
+            </ul>
+          )}
+        </ReviewSection>
 
-          {
-            analysis.issues.length === 0 ?
-
-              <p className="text-green-600">
-                No issues found.
-              </p>
-
-              :
-
-              <ul className="list-disc ml-5 space-y-2">
-
-                {
-                  analysis.issues.map((issue, index) => (
-
-                    <li key={index}>
-                      {issue}
-                    </li>
-
-                  ))
-                }
-
-              </ul>
-
-          }
-
-        </Section>
-
-        <Section
+        <ReviewSection
           title="Improvements"
           icon={<Lightbulb className="text-yellow-500 w-5 h-5" />}
         >
-
-          <ul className="list-disc ml-5 space-y-2">
-
-            {
-              analysis.improvements.map((item, index) => (
-
-                <li key={index}>
-                  {item}
-                </li>
-
-              ))
-            }
-
+          <ul className="list-disc ml-5 space-y-3">
+            {analysis.improvements.map((item, index) => (
+              <li key={index}>{item}</li>
+            ))}
           </ul>
-
-        </Section>
+        </ReviewSection>
 
         <div className="grid md:grid-cols-2 gap-5">
 
-          <Section
+          <ComplexityCard
             title="Time Complexity"
+            value={analysis.time_complexity}
             icon={<Clock3 className="text-blue-500 w-5 h-5" />}
-          >
+          />
 
-            <p className="font-semibold">
-              {analysis.time_complexity}
-            </p>
-
-          </Section>
-
-          <Section
+          <ComplexityCard
             title="Space Complexity"
+            value={analysis.space_complexity}
             icon={<HardDrive className="text-green-600 w-5 h-5" />}
-          >
-
-            <p className="font-semibold">
-              {analysis.space_complexity}
-            </p>
-
-          </Section>
-
-          <Section
-    title="Documentation"
-    icon={<Sparkles className="text-indigo-600 w-5 h-5" />}
->
-    <p className="text-slate-700 leading-7">
-        {analysis.documentation}
-    </p>
-</Section>
+          />
 
         </div>
+
+        <div id="documentation">
+
+          <ReviewSection
+            title="Documentation"
+            icon={<FileText className="text-indigo-600 w-5 h-5" />}
+          >
+            <p className="text-slate-700 leading-8 whitespace-pre-line">
+              {analysis.documentation}
+            </p>
+          </ReviewSection>
+
+        </div>
+
+        <CodeComparison
+    originalCode={fileInfo.content}
+    refactoredCode={analysis.refactored_code}
+    language={language}
+/>
 
       </div>
 
     </div>
-
   );
-
 }
 
 export default AnalysisCard;

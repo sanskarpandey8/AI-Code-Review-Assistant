@@ -24,3 +24,5 @@ class AnalysisResponse(BaseModel):
     space_complexity: str
 
     documentation: str
+    
+    refactored_code: str
