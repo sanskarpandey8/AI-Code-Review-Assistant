@@ -1,26 +1,37 @@
+# =========================
 # Python
+# =========================
 backend/.venv/
 backend/__pycache__/
-backend/*.pyc
+__pycache__/
+*.py[cod]
+*.pyc
 backend/.env
 
+# =========================
 # Database
+# =========================
 backend/database.db
 
-# Uploads & Reports
+# =========================
+# Uploads & Generated Files
+# =========================
 backend/uploads/
 backend/reports/
 
-# Node
+# =========================
+# Frontend
+# =========================
 frontend/node_modules/
+frontend/dist/
 
+# =========================
 # VS Code
+# =========================
 .vscode/
 
-# OS
+# =========================
+# Operating System
+# =========================
 .DS_Store
 Thumbs.db
-
-# Python
-__pycache__/
-*.py[cod]
